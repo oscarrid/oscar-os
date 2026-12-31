@@ -3,6 +3,8 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
+    home-manager.inputs.nixpkgs.follows = "nixpkgs";
     disko.url = "github:nix-community/disko/latest";
     disko.inputs.nixpkgs.follows = "nixpkgs";
     lanzaboote.url = "github:nix-community/lanzaboote/v1.2.0";
@@ -25,6 +27,7 @@
           ./modules/desktop.nix
           ./modules/security.nix
           ./modules/apps.nix
+          ./modules/home.nix
         ];
       };
     };

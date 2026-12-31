@@ -14,6 +14,5 @@ NixOS flake configuration
 - Set your disk in `hosts/oscar/disk.nix` (it gets wiped)
 - Generate your own `hosts/oscar/hardware-configuration.nix`
 - Change the username, time zone and keyboard in `hosts/oscar/configuration.nix`
-- Not on an X1 Carbon? Delete the `lenovo-thinkpad-x1` line in `flake.nix`
 
 Install steps are in [INSTALL.md](INSTALL.md)

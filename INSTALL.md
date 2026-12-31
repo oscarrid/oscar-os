@@ -21,6 +21,8 @@ sudo nixos-enter --root /mnt -c "chown -R oscar:users /home/oscar/oscar-os"
 
 - Not built or booted yet
 - Do not commit your real NextDNS ID to a public repo. DNS will not work until it is set
+- Anki: put your AnkiWeb username in `~/.config/anki-sync/username` and sync key in `~/.config/anki-sync/key`. To get the key, log in once under Tools > Preferences > Syncing and open the details of the warning. Never commit either file
+- Mullvad: log in once with `mullvad account login`. Its settings go back to those in `modules/security.nix` at each start
 - The disk passphrase cannot be recovered. Write it down
 - With Mullvad connected, only Firefox and Chromium use NextDNS. Everything else uses Mullvad's DNS
 - A Wi-Fi login page may need `DNSOverTLS` set to `"opportunistic"`

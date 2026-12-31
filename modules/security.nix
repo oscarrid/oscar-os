@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 let
   nextdns = "YOUR_NEXTDNS_ID";
 in
@@ -21,6 +21,26 @@ in
   networking.networkmanager.wifi.macAddress = "stable-ssid";
   services.mullvad-vpn.enable = true;
   services.mullvad-vpn.gui.enable = true;
+  systemd.services.mullvad-settings = {
+    wantedBy = [ "multi-user.target" ];
+    after = [ "mullvad-daemon.service" ];
+    requires = [ "mullvad-daemon.service" ];
+    path = [ config.services.mullvad-vpn.package ];
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      TimeoutStartSec = 60;
+    };
+    script = ''
+      until mullvad status > /dev/null 2>&1; do sleep 1; done
+      mullvad relay set location gb
+      mullvad tunnel set quantum-resistant on
+      mullvad tunnel set ipv6 off
+      mullvad lan set block
+      mullvad auto-connect set off
+      mullvad lockdown-mode set off
+    '';
+  };
   networking.networkmanager.dns = lib.mkForce "none";
   services.resolved = {
     enable = true;

@@ -3,13 +3,13 @@ let
   system = pkgs.stdenv.hostPlatform.system;
   addon = slug: {
     installation_mode = "normal_installed";
+    default_area = "navbar";
     install_url = "https://addons.mozilla.org/firefox/downloads/latest/${slug}/latest.xpi";
   };
 in
 {
   environment.systemPackages = with pkgs; [
     discord
-    anki
     spotifast
     ungoogled-chromium
     (mpv.override {
@@ -47,6 +47,28 @@ in
       DisableFirefoxStudies = true;
       DisablePocket = true;
       OfferToSaveLogins = false;
+      DontCheckDefaultBrowser = true;
+      NoDefaultBookmarks = true;
+      GenerativeAI.Enabled = false;
+      FirefoxHome = {
+        SponsoredTopSites = false;
+        Stories = false;
+        SponsoredStories = false;
+      };
+      "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite.filterLists = [
+        "user-filters"
+        "ublock-filters"
+        "ublock-badware"
+        "ublock-privacy"
+        "ublock-unbreak"
+        "ublock-quick-fixes"
+        "easylist"
+        "easyprivacy"
+        "urlhaus-1"
+        "plowe-0"
+        "fanboy-cookiemonster"
+        "ublock-cookies-easylist"
+      ];
       ExtensionSettings = {
         "uBlock0@raymondhill.net" = addon "ublock-origin";
         "{446900e4-71c2-419f-a6a7-df9c091e268b}" = addon "bitwarden-password-manager";
