@@ -1,18 +1,21 @@
-{ config, pkgs, lib, ... }:
-
+{ pkgs, ... }:
 {
-  # --- Display manager ---
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
-
-  # --- KDE Plasma 6 ---
   services.desktopManager.plasma6.enable = true;
-
-  # --- Niri (scrollable-tiling Wayland compositor) ---
-  # Appears as a session option in SDDM alongside Plasma.
-  programs.niri.enable = true;
-
-  # --- XDG portals ---
-  # Plasma and niri each register their own portal backend.
-  # xdg.portal.enable is turned on automatically by these modules.
+  services.displayManager.plasma-login-manager.enable = true;
+  programs.kdeconnect.enable = true;
+  hardware.bluetooth.enable = true;
+  hardware.graphics.enable = true;
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+  fonts.packages = with pkgs; [
+    nerd-fonts.jetbrains-mono
+    inter
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+  ];
 }

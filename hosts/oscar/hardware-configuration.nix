@@ -1,15 +1,7 @@
-{ config, lib, pkgs, modulesPath, ... }:
-
+{ lib, modulesPath, ... }:
 {
   imports = [ (modulesPath + "/installer/scan/not-detected.nix") ];
-
-  # Example fields only. Real values come from nixos-generate-config.
-  boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usb_storage" "sd_mod" ];
-  boot.kernelModules = [ ];
-  fileSystems."/" = {
-    device = "/dev/disk/by-label/nixos";
-    fsType = "ext4";
-  };
-  swapDevices = [ ];
-  nixpkgs.hostPlatform = "x86_64-linux";
+  boot.initrd.availableKernelModules = [ "xhci_pci" "nvme" "ahci" "usb_storage" "sd_mod" ];
+  boot.kernelModules = [ "kvm-intel" ];
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 }

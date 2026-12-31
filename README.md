@@ -4,21 +4,16 @@ NixOS flake configuration
 
 ## Contents
 
-- KDE Plasma 6 and Niri
-- NVIDIA proprietary driver
-- Firefox, CLion, Mullvad VPN, SimpleX, Anki, BleachBit, Okular, Thunderbird
+- NixOS 26.11, KDE Plasma 6, full-disk encryption
+- Firefox, ungoogled-chromium, Discord, Anki, Spotifast, mpv, LibreOffice, Claude Desktop, Claude Code
+- Mullvad VPN and NextDNS
 
-## Structure
+## Before installing
 
-```
-flake.nix
-hosts/oscar/configuration.nix
-modules/desktop.nix
-modules/nvidia.nix
-modules/apps.nix
-```
+- Put your NextDNS ID in `modules/security.nix`
+- Set your disk in `hosts/oscar/disk.nix` (it gets wiped)
+- Generate your own `hosts/oscar/hardware-configuration.nix`
+- Change the username, time zone and keyboard in `hosts/oscar/configuration.nix`
+- Not on an X1 Carbon? Delete the `lenovo-thinkpad-x1` line in `flake.nix`
 
-## Notes
-
-- `nixpkgs.config.allowUnfree` set to `true` - required for NVIDIA driver and for CLion
-- `hardware.nvidia.open` set to `false` (proprietary kernel module)
+Install steps are in [INSTALL.md](INSTALL.md)

@@ -1,41 +1,33 @@
-{ config, pkgs, lib, ... }:
-
+{ pkgs, ... }:
 {
-  # --- Boot ---
+  system.stateVersion = "26.11";
   boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
-
-  # --- Networking ---
+  boot.initrd.systemd.enable = true;
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  zramSwap.enable = true;
   networking.hostName = "oscar";
   networking.networkmanager.enable = true;
-
-  # --- Time and locale ---
-  time.timeZone = "UTC"; # Set your time zone.
+  time.timeZone = "Europe/London";
   i18n.defaultLocale = "en_GB.UTF-8";
-
-  # --- Users ---
-  # Replace "oscar" with your username, or set your own password with `passwd`.
+  console.keyMap = "uk";
+  services.xserver.xkb.layout = "gb";
+  services.fwupd.enable = true;
   users.users.oscar = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "input" ];
-    shell = pkgs.bash;
+    extraGroups = [ "wheel" "networkmanager" "kvm" ];
+    shell = pkgs.fish;
   };
-
-  # --- Unfree packages ---
-  # Required for the NVIDIA driver and CLion.
-  nixpkgs.config.allowUnfree = true;
-
-  # --- Sound ---
-  security.rtkit.enable = true;
-  services.pipewire = {
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    auto-optimise-store = true;
+    allowed-users = [ "@wheel" ];
+  };
+  programs.nh = {
     enable = true;
-    alsa.enable = true;
-    alsa.support32Bit = true;
-    pulse.enable = true;
+    flake = "/home/oscar/oscar-os";
+    clean.enable = true;
+    clean.extraArgs = "--keep 5 --keep-since 14d";
   };
-
-  # --- Nix settings ---
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  system.stateVersion = "25.05"; # Set to the release you installed with. Do not change on upgrade.
 }
